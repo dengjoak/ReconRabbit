@@ -149,31 +149,38 @@ struct ArticleCardView: View {
 
     
     private var fallbackImage: some View {
-        RoundedRectangle(cornerRadius: 12)
-            .fill(
-                LinearGradient(
-                    colors: [
-                        Color.cyan.opacity(0.3),
-                        Color.blue.opacity(0.2),
-                        Color.purple.opacity(0.1)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
+        ZStack {
+            // Use the actual cybercoffee image as background
+            Image("cybercoffee")
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .frame(width: geometry.size.width * 0.9, height: geometry.size.height * 0.4)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(
+                    // Add a dark overlay to ensure text readability
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color.black.opacity(0.4))
                 )
-            )
-            .overlay(
-                VStack(spacing: 8) {
-                    Image(systemName: "photo")
-                        .font(.system(size: 40))
-                        .foregroundColor(.white.opacity(0.7))
-                    
-                    Text("Article Image")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(.white.opacity(0.6))
-                }
-            )
-            .frame(width: geometry.size.width * 0.9, height: geometry.size.height * 0.4)
-            .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
+            
+            // Overlay content
+            VStack(spacing: 8) {
+                Image("cybercoffee-icon")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 60, height: 60)
+                    .foregroundColor(.white.opacity(0.9))
+                
+                Text("CyberCoffee")
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundColor(.white.opacity(0.9))
+                
+                Text("Article Image")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(.white.opacity(0.7))
+            }
+        }
+        .frame(width: geometry.size.width * 0.9, height: geometry.size.height * 0.4)
+        .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
     }
     
     private var articleContent: some View {
@@ -187,19 +194,13 @@ struct ArticleCardView: View {
                 Spacer()
             }
             
-            // Title
-            if isCurrentCard {
-                TypewriterText(
-                    text: article.title,
-                    font: .system(size: 24, weight: .bold),
-                    color: .white,
-                    typingSpeed: 0.03
-                )
-            } else {
-                Text(article.title)
-                    .font(.system(size: 24, weight: .bold))
-                    .foregroundColor(.white)
-            }
+            // Title - Always use typewriter animation
+            TypewriterText(
+                text: article.title,
+                font: .system(size: 24, weight: .bold),
+                color: .white,
+                typingSpeed: 0.03
+            )
             
             // Tags
             ScrollView(.horizontal, showsIndicators: false) {

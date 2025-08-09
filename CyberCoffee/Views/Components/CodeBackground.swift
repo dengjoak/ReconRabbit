@@ -64,6 +64,27 @@ struct CodeBackground: View {
                     endPoint: .bottomTrailing
                 )
                 
+                // Subtle background images
+                ZStack {
+                    // CyberCoffee icon as subtle background element
+                    Image("cybercoffee-icon")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 200, height: 200)
+                        .opacity(0.03)
+                        .offset(x: geometry.size.width * 0.3, y: geometry.size.height * 0.2)
+                        .rotationEffect(.degrees(15))
+                    
+                    // Main cybercoffee image as another background element
+                    Image("cybercoffee")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 300, height: 300)
+                        .opacity(0.02)
+                        .offset(x: -geometry.size.width * 0.25, y: -geometry.size.height * 0.15)
+                        .rotationEffect(.degrees(-10))
+                }
+                
                 // Animated code lines
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(Array(codeLines.enumerated()), id: \.offset) { index, line in
