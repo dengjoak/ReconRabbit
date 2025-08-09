@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7DC96D632E47EA1700492DA7 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC96D622E47EA1700492DA7 /* Supabase */; };
+		7DC96D652E47EA2E00492DA7 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC96D642E47EA2E00492DA7 /* Auth */; };
+		7DC96D672E47EA2E00492DA7 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC96D662E47EA2E00492DA7 /* Functions */; };
+		7DC96D692E47EA2E00492DA7 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC96D682E47EA2E00492DA7 /* PostgREST */; };
+		7DC96D6B2E47EA2E00492DA7 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC96D6A2E47EA2E00492DA7 /* Realtime */; };
+		7DC96D6D2E47EA2E00492DA7 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC96D6C2E47EA2E00492DA7 /* Storage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		7DC96CEE2E47C77500492DA7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -35,16 +44,6 @@
 			path = CyberCoffee;
 			sourceTree = "<group>";
 		};
-		7DC96CF02E47C77600492DA7 /* CyberCoffeeTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CyberCoffeeTests;
-			sourceTree = "<group>";
-		};
-		7DC96CFA2E47C77600492DA7 /* CyberCoffeeUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CyberCoffeeUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +51,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7DC96D6D2E47EA2E00492DA7 /* Storage in Frameworks */,
+				7DC96D692E47EA2E00492DA7 /* PostgREST in Frameworks */,
+				7DC96D672E47EA2E00492DA7 /* Functions in Frameworks */,
+				7DC96D652E47EA2E00492DA7 /* Auth in Frameworks */,
+				7DC96D6B2E47EA2E00492DA7 /* Realtime in Frameworks */,
+				7DC96D632E47EA1700492DA7 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -76,8 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				7DC96CE22E47C77400492DA7 /* CyberCoffee */,
-				7DC96CF02E47C77600492DA7 /* CyberCoffeeTests */,
-				7DC96CFA2E47C77600492DA7 /* CyberCoffeeUITests */,
+				7DC96D612E47EA1700492DA7 /* Frameworks */,
 				7DC96CE12E47C77400492DA7 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -90,6 +94,13 @@
 				7DC96CF72E47C77600492DA7 /* CyberCoffeeUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		7DC96D612E47EA1700492DA7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -112,6 +123,12 @@
 			);
 			name = CyberCoffee;
 			packageProductDependencies = (
+				7DC96D622E47EA1700492DA7 /* Supabase */,
+				7DC96D642E47EA2E00492DA7 /* Auth */,
+				7DC96D662E47EA2E00492DA7 /* Functions */,
+				7DC96D682E47EA2E00492DA7 /* PostgREST */,
+				7DC96D6A2E47EA2E00492DA7 /* Realtime */,
+				7DC96D6C2E47EA2E00492DA7 /* Storage */,
 			);
 			productName = CyberCoffee;
 			productReference = 7DC96CE02E47C77400492DA7 /* CyberCoffee.app */;
@@ -129,9 +146,6 @@
 			);
 			dependencies = (
 				7DC96CEF2E47C77500492DA7 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				7DC96CF02E47C77600492DA7 /* CyberCoffeeTests */,
 			);
 			name = CyberCoffeeTests;
 			packageProductDependencies = (
@@ -153,9 +167,6 @@
 			dependencies = (
 				7DC96CF92E47C77600492DA7 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				7DC96CFA2E47C77600492DA7 /* CyberCoffeeUITests */,
-			);
 			name = CyberCoffeeUITests;
 			packageProductDependencies = (
 			);
@@ -175,6 +186,7 @@
 				TargetAttributes = {
 					7DC96CDF2E47C77400492DA7 = {
 						CreatedOnToolsVersion = 16.4;
+						LastSwiftMigration = 1640;
 					};
 					7DC96CEC2E47C77500492DA7 = {
 						CreatedOnToolsVersion = 16.4;
@@ -195,6 +207,9 @@
 			);
 			mainGroup = 7DC96CD72E47C77400492DA7;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7DC96CE12E47C77400492DA7 /* Products */;
 			projectDirPath = "";
@@ -393,6 +408,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -410,6 +426,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "Bang---Joak-Consulting.CyberCoffee";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -420,6 +437,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -550,6 +568,50 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase-community/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7DC96D622E47EA1700492DA7 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		7DC96D642E47EA2E00492DA7 /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Auth;
+		};
+		7DC96D662E47EA2E00492DA7 /* Functions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Functions;
+		};
+		7DC96D682E47EA2E00492DA7 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		7DC96D6A2E47EA2E00492DA7 /* Realtime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Realtime;
+		};
+		7DC96D6C2E47EA2E00492DA7 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DC96D602E47E80400492DA7 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Storage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7DC96CD82E47C77400492DA7 /* Project object */;
 }

@@ -5,13 +5,22 @@
 //  Created by Deng Wuor Joak on 09/08/2025.
 //
 
-import Testing
+import XCTest
 @testable import CyberCoffee
 
-struct CyberCoffeeTests {
+final class CyberCoffeeTests: XCTestCase {
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+    override func setUpWithError() throws {
+        // Put setup code here. This method is called before the invocation of each test method in the class.
+    }
+
+    override func tearDownWithError() throws {
+        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    }
+
+    func testExample() throws {
+        // Write your test here and use APIs like XCTAssert to check expected conditions.
+        XCTAssertTrue(true, "This test should always pass")
     }
 
 }
