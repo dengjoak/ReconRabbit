@@ -1,6 +1,6 @@
-# Complete Supabase Setup Guide for CyberCoffee
+# Complete Supabase Setup Guide for ReconRabbit
 
-This guide covers setting up both local and remote Supabase environments for your CyberCoffee app.
+This guide covers setting up both local and remote Supabase environments for your ReconRabbit app.
 
 ## 🚀 Quick Start
 
@@ -63,7 +63,7 @@ This guide covers setting up both local and remote Supabase environments for you
 - Copy your project URL and anon key
 
 ### 2. Update Configuration
-Edit `CyberCoffee/Config.plist`:
+Edit `ReconRabbit/Config.plist`:
 ```xml
 <key>SUPABASE_URL</key>
 <string>https://your-project.supabase.co</string>
@@ -263,4 +263,4 @@ docker info
 
 ---
 
-**Happy coding! 🎉** Your CyberCoffee app now has full Supabase integration with easy environment switching and comprehensive database management tools.
+**Happy coding! 🎉** Your ReconRabbit app now has full Supabase integration with easy environment switching and comprehensive database management tools.

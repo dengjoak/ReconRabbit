@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Quick Schema Modifier for CyberCoffee
+# Quick Schema Modifier for ReconRabbit
 # Allows you to quickly modify your database schema without creating full migrations
 
 set -e
@@ -24,7 +24,7 @@ print_warning() {
 }
 
 show_menu() {
-    echo "CyberCoffee Quick Schema Modifier"
+    echo "ReconRabbit Quick Schema Modifier"
     echo "================================="
     echo ""
     echo "Choose an option:"

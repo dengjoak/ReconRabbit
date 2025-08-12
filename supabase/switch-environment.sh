@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Environment Switcher for CyberCoffee
+# Environment Switcher for ReconRabbit
 # Easily switch between local and remote Supabase environments
 
 set -e
@@ -24,7 +24,7 @@ print_warning() {
 }
 
 show_usage() {
-    echo "CyberCoffee Environment Switcher"
+    echo "ReconRabbit Environment Switcher"
     echo ""
     echo "Usage: $0 [COMMAND]"
     echo ""
@@ -44,7 +44,7 @@ switch_to_local() {
     print_status "Switching to LOCAL Supabase environment..."
     
     # Update the SupabaseConfig.swift file
-    sed -i '' 's/private var currentEnvironment: Environment = .remote/private var currentEnvironment: Environment = .local/' CyberCoffee/Services/SupabaseConfig.swift
+    sed -i '' 's/private var currentEnvironment: Environment = Environment = .remote/private var currentEnvironment: Environment = .local/' ReconRabbit/Services/SupabaseConfig.swift
     
     print_success "Switched to LOCAL environment!"
     print_status "Your app will now connect to: http://127.0.0.1:54321"
@@ -55,7 +55,7 @@ switch_to_remote() {
     print_status "Switching to REMOTE Supabase environment..."
     
     # Update the SupabaseConfig.swift file
-    sed -i '' 's/private var currentEnvironment: Environment = .local/private var currentEnvironment: Environment = .remote/' CyberCoffee/Services/SupabaseConfig.swift
+    sed -i '' 's/private var currentEnvironment: Environment = .local/private var currentEnvironment: Environment = .remote/' ReconRabbit/Services/SupabaseConfig.swift
     
     print_success "Switched to REMOTE environment!"
     print_status "Your app will now connect to: https://ecbfktenltqkumoxvrcq.supabase.co"
@@ -67,11 +67,11 @@ show_status() {
     echo ""
     
     # Check the current environment setting in the code
-    if grep -q "currentEnvironment: Environment = .local" CyberCoffee/Services/SupabaseConfig.swift; then
+    if grep -q "currentEnvironment: Environment = .local" ReconRabbit/Services/SupabaseConfig.swift; then
         echo "🟢 Environment: LOCAL"
         echo "   URL: http://127.0.0.1:54321"
         echo "   Status: Development mode"
-    elif grep -q "currentEnvironment: Environment = .remote" CyberCoffee/Services/SupabaseConfig.swift; then
+    elif grep -q "currentEnvironment: Environment = .remote" ReconRabbit/Services/SupabaseConfig.swift; then
         echo "🔵 Environment: REMOTE"
         echo "   URL: https://ecbfktenltqkumoxvrcq.supabase.co"
         echo "   Status: Production mode"

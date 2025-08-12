@@ -1,4 +1,4 @@
-# Supabase CLI Guide for CyberCoffee
+# Supabase CLI Guide for ReconRabbit
 
 This guide shows you how to use the Supabase CLI to manage your database directly from the terminal, without needing the test UI in your app.
 

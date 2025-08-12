@@ -1,4 +1,4 @@
-# Database Customization Guide for CyberCoffee
+# Database Customization Guide for ReconRabbit
 
 This guide shows you how to easily modify your database schema to fit exactly how you want it, all through the CLI without touching the app code.
 

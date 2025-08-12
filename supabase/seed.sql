@@ -1,4 +1,4 @@
--- Seed data for CyberCoffee app
+-- Seed data for ReconRabbit app
 INSERT INTO articles (title, content, image_url, author, category, tags, read_time, likes_count, bookmarks_count) VALUES
 (
     'Zero-Day Exploit Discovered in Popular VPN Software',

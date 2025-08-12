@@ -1,6 +1,6 @@
-# 🚀 Supabase Integration Setup for CyberCoffee
+# 🚀 Supabase Integration Setup for ReconRabbit
 
-This guide will help you set up Supabase as your backend database for the CyberCoffee app.
+This guide will help you set up Supabase as your backend database for the ReconRabbit app.
 
 ## 📋 Prerequisites
 
@@ -14,7 +14,7 @@ This guide will help you set up Supabase as your backend database for the CyberC
 2. Click "New Project"
 3. Choose your organization
 4. Enter project details:
-   - **Name**: `cybercoffee` (or your preferred name)
+   - **Name**: `reconrabbit` (or your preferred name)
    - **Database Password**: Use the password you provided: `GNW7gjg6aef@ktp-auw`
    - **Region**: Choose closest to your users
 5. Click "Create new project"
@@ -117,7 +117,7 @@ INSERT INTO articles (title, content, author, tags, read_time) VALUES
 ## ⚙️ Step 4: Configure Your App
 
 1. **Update Config.plist**:
-   - Open `CyberCoffee/Config.plist`
+   - Open `ReconRabbit/Config.plist`
    - Replace `YOUR_SUPABASE_PROJECT_URL_HERE` with your Project URL
    - Replace `YOUR_SUPABASE_ANON_KEY_HERE` with your anon public key
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# CyberCoffee Database Manager
+# ReconRabbit Database Manager
 # A comprehensive script for managing your Supabase database schema and data
 
 set -e
@@ -31,7 +31,7 @@ print_error() {
 
 # Function to show usage
 show_usage() {
-    echo "CyberCoffee Database Manager"
+    echo "ReconRabbit Database Manager"
     echo ""
     echo "Usage: $0 [COMMAND] [OPTIONS]"
     echo ""
