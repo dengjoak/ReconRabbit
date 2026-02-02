@@ -1,8 +1,8 @@
-# ReconRabbit 🐰🔍
+# CyberCoffee 🐰🔍
 
 **Intelligence Gathering, One Target at a Time**
 
-ReconRabbit is a cutting-edge iOS application designed for cybersecurity professionals, penetration testers, and security researchers. The app provides a comprehensive platform for gathering intelligence on targets, analyzing network vulnerabilities, and conducting security assessments.
+CyberCoffee is a cutting-edge iOS application designed for cybersecurity professionals, penetration testers, and security researchers. The app provides a comprehensive platform for gathering intelligence on targets, analyzing network vulnerabilities, and conducting security assessments.
 
 ## 🌟 Features
 
@@ -21,7 +21,7 @@ ReconRabbit is a cutting-edge iOS application designed for cybersecurity profess
 
 ### Installation
 1. Clone the repository
-2. Open `ReconRabbit.xcodeproj` in Xcode
+2. Open `CyberCoffee.xcodeproj` in Xcode
 3. Build and run on your device or simulator
 
 ## 🛠️ Technical Stack
@@ -35,9 +35,9 @@ ReconRabbit is a cutting-edge iOS application designed for cybersecurity profess
 ## 📱 App Structure
 
 ```
-ReconRabbit/
+CyberCoffee/
 ├── App/
-│   ├── ReconRabbitApp.swift
+│   ├── CyberCoffeeApp.swift
 │   └── ContentView.swift
 ├── Models/
 │   ├── Article.swift
@@ -83,4 +83,4 @@ For support and questions:
 
 ---
 
-**ReconRabbit** - Empowering security professionals with advanced intelligence gathering capabilities. 🐰🔍
+**CyberCoffee** - Empowering security professionals with advanced intelligence gathering capabilities. 🐰🔍

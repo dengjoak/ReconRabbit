@@ -1,0 +1,123 @@
+{
+  "name": "Debug Supabase Connection",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://ecbfktenltqkumoxvrcq.supabase.co/rest/v1/articles?select=id,title,source_url&limit=1",
+        "options": {
+          "headers": {
+            "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8",
+            "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8"
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "test-read",
+      "name": "Test Read Articles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://ecbfktenltqkumoxvrcq.supabase.co/rest/v1/articles",
+        "options": {
+          "headers": {
+            "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8",
+            "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8",
+            "Content-Type": "application/json"
+          },
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "Debug Test Article"
+            },
+            {
+              "name": "content",
+              "value": "This is a test article to verify database write permissions"
+            },
+            {
+              "name": "source_url",
+              "value": "https://example.com/debug-test"
+            },
+            {
+              "name": "source",
+              "value": "Debug Test"
+            },
+            {
+              "name": "published_at",
+              "value": "2024-01-01T00:00:00Z"
+            },
+            {
+              "name": "author",
+              "value": "Debug User"
+            },
+            {
+              "name": "category",
+              "value": "cybersecurity"
+            }
+          ]
+        }
+      },
+      "id": "test-write",
+      "name": "Test Write Article",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Debug output for both read and write tests\nconst readResult = $input.first()?.json;\nconst writeResult = $input.last()?.json;\n\nconsole.log('=== SUPABASE CONNECTION DEBUG ===');\nconsole.log('Read Test Result:', JSON.stringify(readResult, null, 2));\nconsole.log('Write Test Result:', JSON.stringify(writeResult, null, 2));\n\n// Check if read worked\nif (readResult && !readResult.error) {\n  console.log('✅ READ: Successfully connected to Supabase');\n  console.log('📊 Articles found:', Array.isArray(readResult) ? readResult.length : 'Not an array');\n} else {\n  console.log('❌ READ: Failed to read from Supabase');\n  console.log('Error:', readResult?.error || readResult?.message || 'Unknown error');\n}\n\n// Check if write worked\nif (writeResult && !writeResult.error) {\n  console.log('✅ WRITE: Successfully wrote to Supabase');\n  console.log('📝 Article ID:', writeResult.id || 'No ID returned');\n} else {\n  console.log('❌ WRITE: Failed to write to Supabase');\n  console.log('Error:', writeResult?.error || writeResult?.message || 'Unknown error');\n}\n\nreturn [{\n  json: {\n    read_success: !readResult?.error,\n    write_success: !writeResult?.error,\n    read_data: readResult,\n    write_data: writeResult,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "debug-output",
+      "name": "Debug Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    }
+  ],
+  "connections": {
+    "Test Read Articles": {
+      "main": [
+        [
+          {
+            "node": "Test Write Article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Write Article": {
+      "main": [
+        [
+          {
+            "node": "Debug Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "id": "debug",
+      "name": "debug"
+    }
+  ],
+  "triggerCount": 0,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "1",
+  "active": false
+}
+

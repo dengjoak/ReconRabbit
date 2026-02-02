@@ -1,0 +1,291 @@
+{
+  "name": "CyberCoffee RSS Article Fetcher - Rewritten",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */4 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron-trigger",
+      "name": "Every 4 Hours",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://feeds.feedburner.com/TheHackersNews",
+        "options": {
+          "timeout": 60000,
+          "retry": {
+            "enabled": true,
+            "maxRetries": 3,
+            "retryDelay": 1000
+          }
+        }
+      },
+      "id": "rss-fetcher",
+      "name": "Fetch RSS Feed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300],
+      "credentials": {}
+    },
+    {
+      "parameters": {
+        "jsCode": "// ========================================\n// REWRITTEN RSS PARSER CODE\n// ========================================\n\n// Get RSS data\nconst rssData = $input.first()?.json?.data;\nif (!rssData || typeof rssData !== 'string') {\n  console.error('❌ No RSS data received');\n  return [];\n}\n\n// Helper function to extract text between XML tags\nfunction extractXmlContent(xml, tagName) {\n  const startTag = `<${tagName}>`;\n  const endTag = `</${tagName}>`;\n  \n  const startIndex = xml.indexOf(startTag);\n  if (startIndex === -1) return '';\n  \n  const contentStart = startIndex + startTag.length;\n  const endIndex = xml.indexOf(endTag, contentStart);\n  if (endIndex === -1) return '';\n  \n  return xml.substring(contentStart, endIndex).trim();\n}\n\n// Helper function to extract all item blocks from RSS\nfunction extractItemBlocks(xml) {\n  const items = [];\n  let startIndex = 0;\n  \n  while (true) {\n    const itemStart = xml.indexOf('<item>', startIndex);\n    if (itemStart === -1) break;\n    \n    const itemEnd = xml.indexOf('</item>', itemStart);\n    if (itemEnd === -1) break;\n    \n    const itemContent = xml.substring(itemStart + 6, itemEnd);\n    items.push(itemContent);\n    startIndex = itemEnd + 7;\n  }\n  \n  return items;\n}\n\n// Helper function to clean HTML content\nfunction cleanHtmlContent(content) {\n  return content\n    .replace(/<!\\[CDATA\\[/g, '')\n    .replace(/\\]\\]>/g, '')\n    .replace(/<[^>]*>/g, '')\n    .replace(/&amp;/g, '&')\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"')\n    .replace(/&#39;/g, \"'\")\n    .trim();\n}\n\n// Helper function to generate tags from content\nfunction generateTags(title, content) {\n  const allText = (title + ' ' + content).toLowerCase();\n  const keywords = [\n    'vulnerability', 'malware', 'security', 'hack', 'cyber', 'attack', \n    'patch', 'windows', 'linux', 'android', 'ios', 'microsoft', \n    'google', 'apple', 'cve', 'threat', 'breach', 'exploit', \n    'critical', 'zero-day', 'ransomware', 'phishing', 'firewall'\n  ];\n  \n  return keywords\n    .filter(keyword => allText.includes(keyword))\n    .slice(0, 5); // Limit to 5 tags\n}\n\n// Helper function to calculate read time\nfunction calculateReadTime(content) {\n  const wordCount = content.split(/\\s+/).length;\n  return Math.max(1, Math.ceil(wordCount / 200)); // 200 words per minute\n}\n\n// Helper function to parse date safely\nfunction parseDate(dateString) {\n  try {\n    const date = new Date(dateString);\n    return isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString();\n  } catch (error) {\n    console.warn(`⚠️  Failed to parse date: ${dateString}`);\n    return new Date().toISOString();\n  }\n}\n\n// Main parsing logic\nconst itemBlocks = extractItemBlocks(rssData);\nconst articles = [];\n\nconsole.log(`📰 Processing ${itemBlocks.length} articles from RSS feed`);\n\nfor (let i = 0; i < itemBlocks.length; i++) {\n  try {\n    const itemXml = itemBlocks[i];\n    \n    // Extract basic article data\n    const title = extractXmlContent(itemXml, 'title') || 'Untitled';\n    const description = extractXmlContent(itemXml, 'description') || '';\n    const link = extractXmlContent(itemXml, 'link') || '';\n    const pubDate = extractXmlContent(itemXml, 'pubDate') || new Date().toISOString();\n    const author = extractXmlContent(itemXml, 'author') || 'The Hacker News';\n    \n    // Skip if no link (invalid article)\n    if (!link) {\n      console.warn(`⚠️  Skipping article without link: ${title}`);\n      continue;\n    }\n    \n    // Clean and process content\n    let content = cleanHtmlContent(description);\n    \n    // Limit content length for better performance\n    if (content.length > 500) {\n      content = content.substring(0, 500) + '...';\n    }\n    \n    // Generate metadata\n    const tags = generateTags(title, content);\n    const readTime = calculateReadTime(content);\n    const publishedAt = parseDate(pubDate);\n    \n    // Create article object\n    const article = {\n      title: title,\n      content: content,\n      source_url: link,\n      source: 'TheHackersNews',\n      published_at: publishedAt,\n      tags: tags,\n      author: author,\n      category: 'cybersecurity',\n      read_time: readTime\n    };\n    \n    articles.push(article);\n    \n  } catch (error) {\n    console.error(`❌ Error processing article ${i + 1}:`, error.message);\n  }\n}\n\nconsole.log(`✅ Successfully processed ${articles.length} articles`);\n\n// Return articles in n8n format\nreturn articles.map(article => ({ json: article }));"
+      },
+      "id": "format-data",
+      "name": "Parse RSS Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://ecbfktenltqkumoxvrcq.supabase.co/rest/v1/articles?select=source_url&limit=5&order=created_at.desc",
+        "options": {
+          "headers": {
+            "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8",
+            "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8"
+          },
+          "timeout": 60000,
+          "retry": {
+            "enabled": true,
+            "maxRetries": 3,
+            "retryDelay": 1000
+          }
+        }
+      },
+      "id": "check-existing",
+      "name": "Check Existing Articles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 300],
+      "credentials": {}
+    },
+    {
+      "parameters": {
+        "jsCode": "// ========================================\n// REWRITTEN DEDUPLICATION CODE\n// ========================================\n\n// Get input data\nconst inputs = $input.all();\nconst existingArticlesData = inputs[0]?.json || [];\nconst newArticlesData = inputs.slice(1);\n\n// Helper function to safely extract URLs\nfunction extractUrls(articles) {\n  if (!Array.isArray(articles)) {\n    return articles?.source_url ? [articles.source_url] : [];\n  }\n  return articles\n    .map(article => article?.source_url)\n    .filter(url => url && typeof url === 'string');\n}\n\n// Helper function to safely extract article data\nfunction extractArticleData(article) {\n  return article?.json || article;\n}\n\n// Extract existing URLs\nconst existingUrls = new Set(extractUrls(existingArticlesData));\n\n// Filter new articles to remove duplicates\nconst uniqueNewArticles = newArticlesData\n  .map(extractArticleData)\n  .filter(articleData => {\n    const articleUrl = articleData?.source_url;\n    return articleUrl && typeof articleUrl === 'string' && !existingUrls.has(articleUrl);\n  })\n  .map(articleData => ({ json: articleData }));\n\n// Logging with better formatting\nconst existingCount = Array.isArray(existingArticlesData) ? existingArticlesData.length : (existingArticlesData ? 1 : 0);\nconst newCount = newArticlesData.length;\nconst uniqueCount = uniqueNewArticles.length;\n\nconsole.log(`📊 Database Status:`);\nconsole.log(`   • Existing articles: ${existingCount}`);\nconsole.log(`   • New articles from RSS: ${newCount}`);\nconsole.log(`   • Unique articles to insert: ${uniqueCount}`);\n\nif (uniqueCount === 0) {\n  console.log(`ℹ️  No new articles to insert - all articles already exist`);\n} else {\n  console.log(`✅ Ready to insert ${uniqueCount} new articles`);\n}\n\n// Return the unique new articles\nreturn uniqueNewArticles;"
+      },
+      "id": "deduplicate",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition1",
+              "leftValue": "={{ $json.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-if-new-articles",
+      "name": "Check if New Articles",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1340, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://ecbfktenltqkumoxvrcq.supabase.co/rest/v1/articles",
+        "options": {
+          "headers": {
+            "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8",
+            "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYmZrdGVubHRxa3Vtb3h2cmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzA2NzcsImV4cCI6MjA3MDM0NjY3N30.h1MUqcJEs-ESp1UC42cFw5fzYAE3oggLvdcHHiMYg_8",
+            "Content-Type": "application/json"
+          },
+          "timeout": 60000,
+          "retry": {
+            "enabled": true,
+            "maxRetries": 3,
+            "retryDelay": 1000
+          }
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "name": "content",
+              "value": "={{ $json.content }}"
+            },
+            {
+              "name": "source_url",
+              "value": "={{ $json.source_url }}"
+            },
+            {
+              "name": "source",
+              "value": "={{ $json.source }}"
+            },
+            {
+              "name": "published_at",
+              "value": "={{ $json.published_at }}"
+            }
+          ]
+        }
+      },
+      "id": "insert-articles",
+      "name": "Insert New Articles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 200],
+      "credentials": {}
+    },
+    {
+      "parameters": {
+        "jsCode": "// Summary when no new articles found\nconst summary = {\n  message: 'No new articles found - all articles already exist in database',\n  timestamp: new Date().toISOString(),\n  articles_inserted: 0,\n  source: 'TheHackerNews RSS Feed',\n  status: 'success',\n  next_run: 'Next scheduled run in 4 hours'\n};\n\nconsole.log('📋 Workflow Summary:', summary);\n\nreturn [{ json: summary }];"
+      },
+      "id": "no-new-articles",
+      "name": "No New Articles Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Summary of the workflow execution\nconst results = $input.all();\nconst insertedCount = results.length;\n\nconst summary = {\n  message: `Successfully processed ${insertedCount} new articles from TheHackerNews RSS feed`,\n  timestamp: new Date().toISOString(),\n  articles_inserted: insertedCount,\n  source: 'TheHackerNews RSS Feed',\n  status: 'success',\n  next_run: 'Next scheduled run in 4 hours'\n};\n\nconsole.log('🎉 Workflow Summary:', summary);\n\nreturn [{ json: summary }];"
+      },
+      "id": "success-summary",
+      "name": "Success Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 200]
+    }
+  ],
+  "connections": {
+    "Every 4 Hours": {
+      "main": [
+        [
+          {
+            "node": "Fetch RSS Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch RSS Feed": {
+      "main": [
+        [
+          {
+            "node": "Parse RSS Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse RSS Data": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Articles": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Check if New Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if New Articles": {
+      "main": [
+        [
+          {
+            "node": "Insert New Articles",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Articles Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert New Articles": {
+      "main": [
+        [
+          {
+            "node": "Success Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "id": "cybersecurity",
+      "name": "cybersecurity"
+    },
+    {
+      "id": "rss",
+      "name": "rss"
+    },
+    {
+      "id": "automation",
+      "name": "automation"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2025-09-06T02:00:00.000Z",
+  "versionId": "6",
+  "active": true
+}
